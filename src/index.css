@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Automotive Color Palette - #0C0C0C #481E14 #9B3922 #F2613F */
+    --background: 0 0% 5%; /* #0C0C0C - Deep charcoal */
+    --foreground: 0 0% 98%;
+
+    --card: 14 50% 8%; /* Slightly lighter than background */
+    --card-foreground: 0 0% 95%;
+
+    --popover: 14 50% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 14 60% 33%; /* #9B3922 - Burnt sienna */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 14 55% 18%; /* #481E14 - Rich mahogany */
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 14 30% 15%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 14 85% 59%; /* #F2613F - Vibrant coral */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 14 30% 20%;
+    --input: 14 30% 15%;
+    --ring: 14 85% 59%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--primary)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    --gradient-hero: linear-gradient(135deg, rgba(72, 30, 20, 0.9), rgba(12, 12, 12, 0.8));
+    --shadow-glow: 0 0 40px hsl(var(--accent) / 0.3);
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Same colors - this is already a dark theme */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    --card: 14 50% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 14 50% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 14 60% 33%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 14 55% 18%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 14 30% 15%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 14 85% 59%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 14 30% 20%;
+    --input: 14 30% 15%;
+    --ring: 14 85% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Custom Animation Classes */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
